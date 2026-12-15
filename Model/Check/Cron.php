@@ -35,8 +35,9 @@ class Cron implements CheckInterface
         $errors = (int)$db->fetchOne($db->select()->from($table, ['COUNT(*)'])
             ->where('status = ?', 'error')->where('scheduled_at > ?', date('Y-m-d H:i:s', strtotime((string)$now) - 86400)));
         if ($minutes > 60) {
+            $ago = $minutes >= 2880 ? (string)__('%1 days', (int)floor($minutes / 1440)) : (string)__('%1 minutes', $minutes);
             return new Result('cron', $title, Result::CRITICAL,
-                (string)__('The last cron job finished %1 minutes ago: cron has stopped.', $minutes),
+                (string)__('The last cron job finished %1 ago: cron has stopped.', $ago),
                 (string)__('Check the crontab of the web server user (crontab -l) and var/log/magento.cron.log.'));
         }
         if ($errors > 0) {

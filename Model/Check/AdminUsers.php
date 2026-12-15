@@ -39,7 +39,7 @@ class AdminUsers implements CheckInterface
             }
         }
         $status = Result::OK;
-        $found = [(string)__('%1 active admin accounts.', count($active))];
+        $found = [count($active) === 1 ? (string)__('1 active admin account.') : (string)__('%1 active admin accounts.', count($active))];
         $advice = [];
         if ($guessed) {
             $status = Result::WARNING;
