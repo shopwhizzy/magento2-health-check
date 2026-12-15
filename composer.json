@@ -1,0 +1,31 @@
+{
+    "name": "shopwhizzy/magento2-health-check",
+    "description": "Free health check for Magento 2: missing security patches, end of support, insecure admin settings, cron, cache, indexers and exposed files, in one admin page and one CLI command.",
+    "type": "magento2-module",
+    "license": "MIT",
+    "keywords": ["magento", "magento2", "security", "health check", "patches", "audit", "mage-os", "adobe commerce"],
+    "homepage": "https://shopwhizzy.com/magento-security-alerts",
+    "authors": [
+        {
+            "name": "ShopWhizzy",
+            "email": "info@shopwhizzy.com",
+            "homepage": "https://shopwhizzy.com"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/shopwhizzy/magento2-health-check/issues",
+        "source": "https://github.com/shopwhizzy/magento2-health-check"
+    },
+    "require": {
+        "php": "~8.1.0||~8.2.0||~8.3.0||~8.4.0||~8.5.0",
+        "magento/framework": "^103.0"
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "ShopWhizzy\\HealthCheck\\": ""
+        }
+    }
+}

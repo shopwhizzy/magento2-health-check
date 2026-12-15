@@ -1,0 +1,65 @@
+<?php
+/**
+ * @copyright ShopWhizzy (https://shopwhizzy.com)
+ * @license   MIT
+ *
+ * @var \Magento\Backend\Block\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+/** @var \ShopWhizzy\HealthCheck\ViewModel\Report $vm */
+$vm = $block->getData('view_model');
+$results = $vm->getResults();
+$sum = $vm->getSummary();
+$problems = $sum['critical'] + $sum['warning'];
+?>
+<div class="swhc">
+    <div class="swhc-head">
+        <div>
+            <p class="swhc-meta"><?= $escaper->escapeHtml($vm->getVersionLabel()) ?></p>
+            <p class="swhc-score">
+                <span class="swhc-pill swhc-pill--critical"><?= (int)$sum['critical'] ?> <?= $escaper->escapeHtml(__('critical')) ?></span>
+                <span class="swhc-pill swhc-pill--warning"><?= (int)$sum['warning'] ?> <?= $escaper->escapeHtml(__('warnings')) ?></span>
+                <span class="swhc-pill swhc-pill--info"><?= (int)$sum['info'] ?> <?= $escaper->escapeHtml(__('notes')) ?></span>
+                <span class="swhc-pill swhc-pill--ok"><?= (int)$sum['ok'] ?> <?= $escaper->escapeHtml(__('OK')) ?></span>
+            </p>
+        </div>
+        <div class="swhc-actions">
+            <a class="action-secondary" href="<?= $escaper->escapeUrl($block->getUrl('*/*/index')) ?>"><?= $escaper->escapeHtml(__('Run again')) ?></a>
+        </div>
+    </div>
+
+    <table class="data-grid swhc-table">
+        <thead>
+            <tr>
+                <th class="data-grid-th"><?= $escaper->escapeHtml(__('Status')) ?></th>
+                <th class="data-grid-th"><?= $escaper->escapeHtml(__('Check')) ?></th>
+                <th class="data-grid-th"><?= $escaper->escapeHtml(__('What we found')) ?></th>
+                <th class="data-grid-th"><?= $escaper->escapeHtml(__('What to do')) ?></th>
+            </tr>
+        </thead>
+        <tbody>
+        <?php foreach ($results as $i => $r): ?>
+            <tr class="<?= $i % 2 ? '_odd-row' : '' ?>">
+                <td><span class="<?= $escaper->escapeHtmlAttr($vm->severityClass($r->getStatus())) ?>"><span><?= $escaper->escapeHtml($vm->statusLabel($r->getStatus())) ?></span></span></td>
+                <td><strong><?= $escaper->escapeHtml($r->getTitle()) ?></strong></td>
+                <td><?= $escaper->escapeHtml($r->getMessage()) ?></td>
+                <td><?= $escaper->escapeHtml($r->getAdvice()) ?></td>
+            </tr>
+        <?php endforeach; ?>
+        </tbody>
+    </table>
+
+    <p class="swhc-meta"><?= $escaper->escapeHtml($vm->getReleaseSource()) ?>
+        <?= $escaper->escapeHtml(__('The checks only read settings, the database and file names; nothing is changed and nothing about your store leaves this server.')) ?></p>
+
+    <div class="swhc-cta">
+        <div>
+            <h2><?= $escaper->escapeHtml($problems ? __('Want these fixed for you?') : __('All good. Want to keep it that way?')) ?></h2>
+            <p><?= $escaper->escapeHtml(__('This module is made by ShopWhizzy, Magento developers since 2008. We apply security patches and upgrades at fixed prices, with a staging test first and 90 days of support after delivery, and we host Magento stores on servers that stay patched.')) ?></p>
+        </div>
+        <div class="swhc-cta-links">
+            <a class="action-primary" target="_blank" rel="noopener" href="<?= $escaper->escapeUrl($vm->link('magento-upgrade-service')) ?>"><?= $escaper->escapeHtml(__('Patches and upgrades')) ?></a>
+            <a class="action-secondary" target="_blank" rel="noopener" href="<?= $escaper->escapeUrl($vm->link('magento-security-alerts')) ?>"><?= $escaper->escapeHtml(__('Free security alerts by email')) ?></a>
+        </div>
+    </div>
+</div>

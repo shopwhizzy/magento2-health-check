@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="ShopWhizzy\HealthCheck\Model\Runner">
+        <arguments>
+            <argument name="checks" xsi:type="array">
+                <item name="version" xsi:type="object">ShopWhizzy\HealthCheck\Model\Check\Version</item>
+                <item name="php" xsi:type="object">ShopWhizzy\HealthCheck\Model\Check\PhpVersion</item>
+                <item name="deploy_mode" xsi:type="object">ShopWhizzy\HealthCheck\Model\Check\DeployMode</item>
+                <item name="admin_url" xsi:type="object">ShopWhizzy\HealthCheck\Model\Check\AdminUrl</item>
+                <item name="two_factor" xsi:type="object">ShopWhizzy\HealthCheck\Model\Check\TwoFactor</item>
+                <item name="admin_security" xsi:type="object">ShopWhizzy\HealthCheck\Model\Check\AdminSecurity</item>
+                <item name="admin_users" xsi:type="object">ShopWhizzy\HealthCheck\Model\Check\AdminUsers</item>
+                <item name="https" xsi:type="object">ShopWhizzy\HealthCheck\Model\Check\Https</item>
+                <item name="exposed_files" xsi:type="object">ShopWhizzy\HealthCheck\Model\Check\ExposedFiles</item>
+                <item name="cron" xsi:type="object">ShopWhizzy\HealthCheck\Model\Check\Cron</item>
+                <item name="cache" xsi:type="object">ShopWhizzy\HealthCheck\Model\Check\Cache</item>
+                <item name="indexers" xsi:type="object">ShopWhizzy\HealthCheck\Model\Check\Indexers</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="Magento\Framework\Console\CommandListInterface">
+        <arguments>
+            <argument name="commands" xsi:type="array">
+                <item name="shopwhizzy_health_check" xsi:type="object">ShopWhizzy\HealthCheck\Console\Command\HealthCheck</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="ShopWhizzy\HealthCheck\Console\Command\HealthCheck">
+        <arguments>
+            <argument name="runner" xsi:type="object">ShopWhizzy\HealthCheck\Model\Runner\Proxy</argument>
+        </arguments>
+    </type>
+</config>

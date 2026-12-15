@@ -1,0 +1,17 @@
+.swhc { max-width: 1400px; }
+.swhc-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem; margin-bottom: 2rem; }
+.swhc-meta { color: #6b6b6b; margin: 0 0 1rem; }
+.swhc-score { display: flex; flex-wrap: wrap; gap: .75rem; margin: 0; }
+.swhc-pill { display: inline-block; padding: .4rem .9rem; border-radius: 4px; font-weight: 600; border: 1px solid; }
+.swhc-pill--critical { color: #a52a2a; border-color: #e7b9b9; background: #fbeaea; }
+.swhc-pill--warning { color: #8a5a00; border-color: #ecd49a; background: #fdf4dd; }
+.swhc-pill--info { color: #2f5a8a; border-color: #bcd3ec; background: #eaf2fb; }
+.swhc-pill--ok { color: #2e6b2e; border-color: #bfe0bf; background: #ecf7ec; }
+.swhc-table { margin-bottom: 1.5rem; }
+.swhc-table td { vertical-align: top; padding: 1.2rem 1rem; }
+.swhc-table td:first-child { width: 120px; }
+.swhc-table td:nth-child(2) { width: 220px; }
+.swhc-cta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem; margin-top: 2.5rem; padding: 2rem; border: 1px solid #d6d6d6; border-radius: 6px; background: #f8f8f8; }
+.swhc-cta h2 { margin: 0 0 .75rem; font-size: 2rem; }
+.swhc-cta p { margin: 0; max-width: 760px; }
+.swhc-cta-links { display: flex; flex-wrap: wrap; gap: 1rem; }
