@@ -14,8 +14,18 @@ A free, read-only health check for Magento 2.4 stores. One admin page and one CL
 - **cron** stopped or failing
 - **cache** types turned off
 - **indexers** waiting for a reindex
+- **search, cache and session storage**: OpenSearch or Elasticsearch not answering, cache and sessions in files
+- **developer settings** left on: template hints, debug logging, unsigned static files
+- **disk space** running out
+- **PHP OPcache** off or too small
 
 Every finding comes with what to do about it.
+
+Once a day it also runs on its own and puts a message in the admin's notification inbox when a new critical problem or warning shows up, so nobody has to remember to look.
+
+### How it differs from other health check modules
+
+Modules like `fruitcake/magento2-health-check` and `integer-net/magento2-health-check` give uptime monitors an endpoint that answers "is the store up?" (database, cache, search, queues). This one is an audit for the people who run the store: it looks for **security risks and neglect** (missing patches, end of support, weak admin settings, exposed files, stopped cron) and tells you what to do. They work well side by side.
 
 Works with Magento Open Source, Adobe Commerce and Mage-OS on the 2.4 line, PHP 8.1 to 8.5.
 

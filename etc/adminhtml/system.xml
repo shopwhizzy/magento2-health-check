@@ -6,12 +6,17 @@
             <tab>advanced</tab>
             <resource>ShopWhizzy_HealthCheck::config</resource>
             <group id="general" translate="label comment" sortOrder="10" showInDefault="1">
-                <label>Release data</label>
+                <label>Settings</label>
                 <comment><![CDATA[The health check compares your Magento version with the newest security release of your release line. Report: System &gt; Tools &gt; Store Health Check.]]></comment>
                 <field id="online_release_check" translate="label comment" type="select" sortOrder="10" showInDefault="1">
                     <label>Fetch the latest release list online</label>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
                     <comment><![CDATA[Downloads a small public list of the newest Magento release of each 2.4 line from the module's public GitHub repository, at most twice a day. Nothing about your store is sent. When off, the list bundled with this module is used.]]></comment>
+                </field>
+                <field id="admin_notify" translate="label comment" type="select" sortOrder="20" showInDefault="1">
+                    <label>Daily check with a message in the admin inbox</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[Once a day (needs Magento cron). A message appears in the notification inbox only when a new critical problem or warning shows up.]]></comment>
                 </field>
             </group>
         </section>

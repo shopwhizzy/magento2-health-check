@@ -4,6 +4,7 @@
         <shopwhizzy_healthcheck>
             <general>
                 <online_release_check>1</online_release_check>
+                <admin_notify>1</admin_notify>
             </general>
         </shopwhizzy_healthcheck>
     </default>

@@ -10,11 +10,15 @@
                 <item name="two_factor" xsi:type="object">ShopWhizzy\HealthCheck\Model\Check\TwoFactor</item>
                 <item name="admin_security" xsi:type="object">ShopWhizzy\HealthCheck\Model\Check\AdminSecurity</item>
                 <item name="admin_users" xsi:type="object">ShopWhizzy\HealthCheck\Model\Check\AdminUsers</item>
+                <item name="debug" xsi:type="object">ShopWhizzy\HealthCheck\Model\Check\DebugSettings</item>
                 <item name="https" xsi:type="object">ShopWhizzy\HealthCheck\Model\Check\Https</item>
                 <item name="exposed_files" xsi:type="object">ShopWhizzy\HealthCheck\Model\Check\ExposedFiles</item>
                 <item name="cron" xsi:type="object">ShopWhizzy\HealthCheck\Model\Check\Cron</item>
                 <item name="cache" xsi:type="object">ShopWhizzy\HealthCheck\Model\Check\Cache</item>
                 <item name="indexers" xsi:type="object">ShopWhizzy\HealthCheck\Model\Check\Indexers</item>
+                <item name="services" xsi:type="object">ShopWhizzy\HealthCheck\Model\Check\Services</item>
+                <item name="disk_space" xsi:type="object">ShopWhizzy\HealthCheck\Model\Check\DiskSpace</item>
+                <item name="opcache" xsi:type="object">ShopWhizzy\HealthCheck\Model\Check\Opcache</item>
             </argument>
         </arguments>
     </type>
