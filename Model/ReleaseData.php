@@ -20,7 +20,7 @@ use Magento\Framework\Serialize\Serializer\Json;
  */
 class ReleaseData
 {
-    public const URL = 'https://shopwhizzy.com/api/tools/magento-releases';
+    public const URL = 'https://raw.githubusercontent.com/shopwhizzy/magento2-health-check/main/releases.json';
     private const CACHE_KEY = 'shopwhizzy_healthcheck_releases';
     private const CACHE_TTL = 43200;
     private const CONFIG_ONLINE = 'shopwhizzy_healthcheck/general/online_release_check';

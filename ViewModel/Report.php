@@ -58,7 +58,7 @@ class Report implements ArgumentInterface
     {
         $data = $this->releases->get();
         return $data['source'] === 'online'
-            ? (string)__('Release list from shopwhizzy.com, updated %1.', $data['updated'])
+            ? (string)__('Release list from GitHub, updated %1.', $data['updated'])
             : (string)__('Release list bundled with the module (%1).', $data['updated']);
     }
 

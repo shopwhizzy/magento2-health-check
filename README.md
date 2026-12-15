@@ -49,7 +49,7 @@ The command exits with `2` when something critical is found, `1` for warnings an
 
 The checks only read configuration, a few database tables (`admin_user`, `cron_schedule`, indexer state) and file names in the web roots. They change nothing.
 
-To know the newest release of each Magento line, the module downloads a small public list from `https://shopwhizzy.com/api/tools/magento-releases` at most twice a day. Nothing about your store is sent with that request. Turn it off in Stores > Configuration > Advanced > ShopWhizzy Health Check; the list bundled with the module is used instead.
+To know the newest release of each Magento line, the module downloads the small public list `releases.json` from this repository at most twice a day. Nothing about your store is sent with that request. Turn it off in Stores > Configuration > Advanced > ShopWhizzy Health Check; the list bundled with the module is used instead.
 
 ## Add your own check
 
