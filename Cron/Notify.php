@@ -55,7 +55,7 @@ class Notify
         }
         $title = (string)__('Store Health Check: %1 need attention', implode(', ', array_intersect_key($bad, array_flip($new))));
         $text = (string)__('Open System > Tools > Store Health Check to see what was found and what to do.');
-        $url = $this->backendUrl->getUrl('shopwhizzy_healthcheck/report/index');
+        $url = $this->backendUrl->getUrl('shopwhizzy_healthcheck/report/index', ['_nosecret' => true]);
         $critical ? $this->notifier->addCritical($title, $text, $url) : $this->notifier->addMajor($title, $text, $url);
     }
 }
